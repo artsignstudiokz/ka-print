@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KA Print - Типография | Баспахана</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0d1117;
+  --ink-90: #161b22;
+  --ink-80: #21262d;
+  --ink-70: #30363d;
+  --paper: #f6f4f0;
+  --paper-warm: #ede9e3;
+  --white: #ffffff;
+  --blue: #1b5e9e;
+  --blue-deep: #133d6b;
+  --blue-bright: #2980d4;
+  --red: #d62828;
+  --red-soft: rgba(214,40,40,0.08);
+  --cyan-ink: #0891b2;
+  --magenta-ink: #be185d;
+  --yellow-ink: #d97706;
+  --text: #1a1a1a;
+  --text-mid: #4a4a4a;
+  --text-soft: #7a7a7a;
+  --border: #ddd8d0;
+  --border-light: #eae6e0;
+  --r: 14px;
+  --r-lg: 22px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+/* === HEADER === */
+header {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  background: rgba(246,244,240,0.88);
+  backdrop-filter: blur(24px) saturate(1.2);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 28px; max-width: 1180px; margin: 0 auto;
+}
+
+.logo { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 9px;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+
+.logo-mark::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--cyan-ink), var(--magenta-ink), var(--yellow-ink));
+}
+
+.logo-mark span {
+  font-weight: 800; font-size: 14px; color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.logo-name {
+  font-weight: 700; font-size: 20px; color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+nav { display: flex; align-items: center; gap: 6px; }
+
+nav a {
+  color: var(--text-mid); text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  padding: 7px 14px; border-radius: 8px;
+  transition: all 0.2s;
+}
+
+nav a:hover { color: var(--ink); background: rgba(0,0,0,0.04); }
+
+.header-right { display: flex; align-items: center; gap: 12px; }
+
+.lang-toggle {
+  display: flex; background: var(--white); border: 1px solid var(--border);
+  border-radius: 9px; overflow: hidden;
+}
+
+.lang-btn {
+  background: none; border: none;
+  font-family: 'Outfit'; font-size: 12px; font-weight: 700;
+  padding: 6px 13px; cursor: pointer;
+  color: var(--text-soft); transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.lang-btn.active { background: var(--ink); color: #fff; }
+
+.burger {
+  display: none; background: none; border: none;
+  width: 36px; height: 36px; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+
+.burger span {
+  width: 20px; height: 2px; background: var(--ink);
+  border-radius: 1px; transition: all 0.3s;
+}
+
+/* === HERO === */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 100px 0 60px; position: relative; overflow: hidden;
+  background: var(--white);
+}
+
+.hero-bg-pattern {
+  position: absolute; inset: 0; opacity: 0.025; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, var(--ink) 0px, var(--ink) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(90deg, var(--ink) 0px, var(--ink) 1px, transparent 1px, transparent 60px);
+}
+
+.hero-glow {
+  position: absolute; width: 600px; height: 600px;
+  border-radius: 50%; pointer-events: none; filter: blur(120px);
+}
+
+.hero-glow-1 { top: -200px; right: -100px; background: rgba(27,94,158,0.08); }
+.hero-glow-2 { bottom: -200px; left: -100px; background: rgba(214,40,40,0.05); }
+
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: center;
+  position: relative; z-index: 2;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--paper); border: 1px solid var(--border);
+  border-radius: 100px; padding: 6px 16px 6px 10px;
+  font-size: 13px; font-weight: 600; color: var(--blue);
+  margin-bottom: 28px;
+  animation: slideUp 0.7s ease both;
+}
+
+.hero-tag-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red);
+  animation: blink 2s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.hero h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 700; line-height: 1.15;
+  color: var(--ink); margin-bottom: 22px;
+  animation: slideUp 0.7s ease 0.08s both;
+}
+
+.hero h1 span {
+  font-style: italic; color: var(--blue);
+  position: relative;
+}
+
+.hero h1 span::after {
+  content: ''; position: absolute;
+  left: 0; right: 0; bottom: 2px;
+  height: 3px; background: var(--red);
+  border-radius: 2px;
+}
+
+.hero-desc {
+  font-size: 17px; color: var(--text-mid);
+  max-width: 460px; margin-bottom: 36px;
+  line-height: 1.7;
+  animation: slideUp 0.7s ease 0.16s both;
+}
+
+.hero-btns {
+  display: flex; gap: 12px;
+  animation: slideUp 0.7s ease 0.24s both;
+}
+
+.btn {
+  font-family: 'Outfit'; font-weight: 600; font-size: 15px;
+  padding: 13px 28px; border-radius: 10px;
+  text-decoration: none; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.25s;
+}
+
+.btn-dark {
+  background: var(--ink); color: #fff;
+}
+
+.btn-dark:hover {
+  background: var(--blue-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(13,17,23,0.2);
+}
+
+.btn-dark svg { width: 16px; height: 16px; }
+
+.btn-ghost {
+  background: var(--white); color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--blue); color: var(--blue);
+}
+
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 52px;
+  padding-top: 32px; border-top: 1px solid var(--border-light);
+  animation: slideUp 0.7s ease 0.36s both;
+}
+
+.stat-num {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 32px; font-weight: 700;
+  color: var(--ink); line-height: 1;
+}
+
+.stat-label {
+  font-size: 13px; color: var(--text-soft); margin-top: 4px;
+}
+
+/* Hero right side */
+.hero-right { animation: slideLeft 0.9s ease 0.2s both; }
+
+.hero-showcase {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+
+.showcase-card {
+  background: var(--paper); border: 1px solid var(--border-light);
+  border-radius: var(--r); padding: 24px 20px;
+  transition: all 0.35s;
+}
+
+.showcase-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+  border-color: var(--blue);
+}
+
+.showcase-card.wide { grid-column: span 2; }
+
+.sc-icon {
+  width: 44px; height: 44px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+
+.sc-icon svg { width: 22px; height: 22px; }
+
+.sc-icon.cyan { background: rgba(8,145,178,0.1); color: var(--cyan-ink); }
+.sc-icon.blue { background: rgba(27,94,158,0.1); color: var(--blue); }
+.sc-icon.red { background: var(--red-soft); color: var(--red); }
+
+.showcase-card h3 {
+  font-size: 16px; font-weight: 700; margin-bottom: 4px; color: var(--ink);
+}
+
+.showcase-card p {
+  font-size: 13px; color: var(--text-soft); line-height: 1.5;
+}
+
+/* === SERVICES === */
+.services { padding: 100px 0; background: var(--paper); }
+
+.stag {
+  font-size: 12px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--red);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.stag::before {
+  content: ''; width: 20px; height: 2px;
+  background: var(--red); border-radius: 1px;
+}
+
+.stitle {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 700; color: var(--ink);
+  margin-bottom: 12px; line-height: 1.2;
+}
+
+.sdesc {
+  font-size: 16px; color: var(--text-soft);
+  max-width: 500px; margin-bottom: 48px;
+}
+
+.srv-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+
+.srv-card {
+  background: var(--white); border: 1px solid var(--border-light);
+  border-radius: var(--r); padding: 32px 26px;
+  position: relative; overflow: hidden;
+  transition: all 0.35s;
+}
+
+.srv-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 0; height: 3px;
+  transition: width 0.4s;
+}
+
+.srv-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+}
+
+.srv-card:hover::before { width: 100%; }
+
+.srv-card:nth-child(1)::before { background: var(--cyan-ink); }
+.srv-card:nth-child(2)::before { background: var(--red); }
+.srv-card:nth-child(3)::before { background: var(--blue); }
+.srv-card:nth-child(4)::before { background: var(--yellow-ink); }
+.srv-card:nth-child(5)::before { background: var(--magenta-ink); }
+.srv-card:nth-child(6)::before { background: var(--cyan-ink); }
+
+.srv-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+
+.srv-icon svg { width: 24px; height: 24px; }
+
+.i-cyan { background: rgba(8,145,178,0.08); color: var(--cyan-ink); }
+.i-red { background: var(--red-soft); color: var(--red); }
+.i-blue { background: rgba(27,94,158,0.08); color: var(--blue); }
+.i-yellow { background: rgba(217,119,6,0.08); color: var(--yellow-ink); }
+.i-mag { background: rgba(190,24,93,0.08); color: var(--magenta-ink); }
+
+.srv-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+.srv-card p { font-size: 14px; color: var(--text-soft); line-height: 1.7; }
+
+/* === BAGS === */
+.bags { padding: 100px 0; background: var(--white); }
+
+.bags-note {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--paper); border: 1px solid var(--border-light);
+  border-radius: var(--r); padding: 22px 28px;
+  margin-bottom: 40px;
+}
+
+.bags-note-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  background: rgba(27,94,158,0.08); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue);
+}
+
+.bags-note-icon svg { width: 20px; height: 20px; }
+
+.bags-note p { font-size: 15px; color: var(--text-mid); }
+
+.bags-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.bag {
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden; background: var(--white);
+  transition: all 0.35s;
+}
+
+.bag:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.07);
+}
+
+.bag-top {
+  padding: 32px 24px 24px; text-align: center;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+}
+
+.bag-top::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+}
+
+.bag:nth-child(1) .bag-top::before { background: var(--cyan-ink); }
+.bag:nth-child(2) .bag-top::before { background: var(--blue); }
+.bag:nth-child(3) .bag-top::before { background: var(--red); }
+
+.bag-letter {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 56px; font-weight: 700; line-height: 1;
+}
+
+.bag:nth-child(1) .bag-letter { color: var(--cyan-ink); }
+.bag:nth-child(2) .bag-letter { color: var(--blue); }
+.bag:nth-child(3) .bag-letter { color: var(--red); }
+
+.bag-sub {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--text-soft); margin-top: 4px;
+}
+
+.bag-dims { padding: 16px 24px; border-bottom: 1px solid var(--border-light); }
+
+.dim {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 0; font-size: 13px; color: var(--text-mid);
+}
+
+.dim::before {
+  content: ''; width: 4px; height: 4px;
+  background: var(--blue); border-radius: 50%; opacity: 0.4;
+}
+
+.bag-prices { padding: 20px 24px 24px; }
+
+.bag-prices-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--text-soft);
+  margin-bottom: 12px;
+}
+
+.pr {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 0; border-bottom: 1px solid var(--border-light);
+}
+
+.pr:last-child { border-bottom: none; }
+
+.pr-qty { font-size: 14px; font-weight: 600; color: var(--text); }
+.pr-qty small { font-weight: 400; color: var(--text-soft); font-size: 11px; }
+
+.pr-val {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 17px; font-weight: 700; color: var(--blue);
+}
+
+.pr-val small {
+  font-family: 'Outfit'; font-size: 11px;
+  font-weight: 400; color: var(--text-soft);
+}
+
+/* === PORTFOLIO === */
+.portfolio { padding: 100px 0; background: var(--paper); }
+
+.pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.pf-card {
+  background: var(--white); border: 1px solid var(--border-light);
+  border-radius: var(--r); padding: 28px 22px; text-align: center;
+  transition: all 0.3s;
+}
+
+.pf-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.05);
+}
+
+.pf-icon {
+  width: 52px; height: 52px; border-radius: 13px; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.pf-icon svg { width: 24px; height: 24px; }
+
+.pf-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.pf-card p { font-size: 13px; color: var(--text-soft); }
+
+/* === ADVANTAGES === */
+.advantages { padding: 100px 0; background: var(--ink); color: #fff; }
+
+.advantages .stag { color: var(--cyan-ink); }
+.advantages .stag::before { background: var(--cyan-ink); }
+.advantages .stitle { color: #fff; }
+.advantages .sdesc { color: rgba(255,255,255,0.45); }
+
+.adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.adv {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--r); padding: 30px 22px;
+  text-align: center; transition: all 0.3s;
+}
+
+.adv:hover { background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+
+.adv-n {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 38px; font-weight: 700; line-height: 1;
+  margin-bottom: 14px;
+}
+
+.adv:nth-child(1) .adv-n { color: var(--cyan-ink); }
+.adv:nth-child(2) .adv-n { color: var(--yellow-ink); }
+.adv:nth-child(3) .adv-n { color: var(--magenta-ink); }
+.adv:nth-child(4) .adv-n { color: var(--cyan-ink); }
+
+.adv h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.adv p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+/* === CTA === */
+.cta { padding: 100px 0; background: var(--white); }
+
+.cta-box {
+  background: var(--ink); border-radius: var(--r-lg);
+  padding: 64px 48px; text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.cta-box::before {
+  content: ''; position: absolute;
+  top: -60%; right: -20%; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(8,145,178,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cta-box::after {
+  content: ''; position: absolute;
+  bottom: -40%; left: -10%; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(214,40,40,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cta-box .stag { color: var(--cyan-ink); justify-content: center; }
+.cta-box .stag::before { background: var(--cyan-ink); }
+
+.cta-box h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(26px, 3vw, 38px); font-weight: 700;
+  color: #fff; margin-bottom: 14px;
+  position: relative; z-index: 2;
+}
+
+.cta-box > p {
+  font-size: 16px; color: rgba(255,255,255,0.55);
+  max-width: 440px; margin: 0 auto 28px;
+  position: relative; z-index: 2;
+}
+
+.btn-white {
+  background: #fff; color: var(--ink);
+  position: relative; z-index: 2;
+}
+
+.btn-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+}
+
+.cta-contacts {
+  display: flex; justify-content: center; gap: 28px;
+  margin-top: 28px; flex-wrap: wrap;
+  position: relative; z-index: 2;
+}
+
+.cc {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: rgba(255,255,255,0.5);
+}
+
+.cc svg { width: 16px; height: 16px; opacity: 0.5; }
+
+/* === FOOTER === */
+footer {
+  background: var(--ink-90); padding: 36px 0; text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.cmyk-bar {
+  display: flex; justify-content: center; gap: 5px; margin-bottom: 16px;
+}
+
+.cmyk-bar span { width: 24px; height: 3px; border-radius: 2px; }
+.cmyk-c { background: var(--cyan-ink); }
+.cmyk-m { background: var(--magenta-ink); }
+.cmyk-y { background: var(--yellow-ink); }
+.cmyk-k { background: rgba(255,255,255,0.2); }
+
+footer .ft-name { font-weight: 700; font-size: 16px; color: #fff; margin-bottom: 6px; }
+footer .ft-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* === ANIMATIONS === */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.reveal.vis { opacity: 1; transform: translateY(0); }
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .srv-grid, .bags-grid { grid-template-columns: repeat(2, 1fr); }
+  .adv-grid { grid-template-columns: repeat(2, 1fr); }
+  .pf-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-right { order: -1; }
+  nav { display: none; }
+  .burger { display: flex; }
+  nav.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(246,244,240,0.98);
+    backdrop-filter: blur(20px);
+    padding: 20px 28px; gap: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .srv-grid, .bags-grid, .pf-grid { grid-template-columns: 1fr; }
+  .adv-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .hero-btns { flex-direction: column; }
+  .cta-contacts { flex-direction: column; align-items: center; gap: 12px; }
+  .bags-note { flex-direction: column; text-align: center; }
+  .cta-box { padding: 48px 28px; }
+}
+
+@media (max-width: 480px) {
+  .adv-grid { grid-template-columns: 1fr; }
+  .showcase-card.wide { grid-column: span 1; }
+  .hero-showcase { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG SPRITE -->
+<svg style="display:none">
+  <symbol id="ic-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+  </symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+  </symbol>
+  <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+  </symbol>
+  <symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+  </symbol>
+  <symbol id="ic-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/>
+  </symbol>
+  <symbol id="ic-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>
+  </symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+  </symbol>
+  <symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+  </symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+  </symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+  </symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+  </symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+  </symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+  </symbol>
+  <symbol id="ic-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/>
+  </symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark"><span>KA</span></div>
+      <div class="logo-name">KA Print</div>
+    </a>
+    <nav id="mainNav">
+      <a href="#services" data-ru="Услуги" data-kk="Қызметтер">Услуги</a>
+      <a href="#bags" data-ru="Пакеты" data-kk="Пакеттер">Пакеты</a>
+      <a href="#portfolio" data-ru="Продукция" data-kk="Өнімдер">Продукция</a>
+      <a href="#adv" data-ru="Преимущества" data-kk="Артықшылықтар">Преимущества</a>
+      <a href="#contact" data-ru="Контакты" data-kk="Байланыс">Контакты</a>
+    </nav>
+    <div class="header-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" onclick="setLang('kk')">ҚАЗ</button>
+      </div>
+      <button class="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          <span data-ru="Типография в Астане" data-kk="Астанадағы баспахана">Типография в Астане</span>
+        </div>
+        <h1 data-ru='Печатаем <span>всё</span> для вашего бизнеса' data-kk='Бизнесіңіз үшін <span>барлығын</span> басып шығарамыз'>Печатаем <span>всё</span> для вашего бизнеса</h1>
+        <p class="hero-desc" data-ru="Бумажные пакеты, буклеты, флаера, книги, журналы, папки, дипломы и многое другое. Любой дизайн, любой тираж, высшее качество." data-kk="Қағаз пакеттер, буклеттер, флаерлер, кітаптар, журналдар, папкалар, дипломдар және тағы басқа. Кез келген дизайн, кез келген тираж, жоғары сапа.">Бумажные пакеты, буклеты, флаера, книги, журналы, папки, дипломы и многое другое. Любой дизайн, любой тираж, высшее качество.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-dark" data-ru="Заказать печать" data-kk="Тапсырыс беру">Заказать печать <svg><use href="#ic-arrow"/></svg></a>
+          <a href="#bags" class="btn btn-ghost" data-ru="Смотреть цены" data-kk="Бағаларды көру">Смотреть цены</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">500+</div><div class="stat-label" data-ru="Выполненных заказов" data-kk="Орындалған тапсырыстар">Выполненных заказов</div></div>
+          <div><div class="stat-num">100+</div><div class="stat-label" data-ru="Постоянных клиентов" data-kk="Тұрақты клиенттер">Постоянных клиентов</div></div>
+          <div><div class="stat-num">24ч</div><div class="stat-label" data-ru="Срочные заказы" data-kk="Шұғыл тапсырыстар">Срочные заказы</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-showcase">
+          <div class="showcase-card wide">
+            <div class="sc-icon cyan"><svg><use href="#ic-bag"/></svg></div>
+            <h3 data-ru="Бумажные пакеты" data-kk="Қағаз пакеттер">Бумажные пакеты</h3>
+            <p data-ru="Плотная бумага 250гр, ламинация, усиленное дно" data-kk="Тығыз 250гр қағаз, ламинация, күшейтілген түбі">Плотная бумага 250гр, ламинация, усиленное дно</p>
+          </div>
+          <div class="showcase-card">
+            <div class="sc-icon blue"><svg><use href="#ic-book"/></svg></div>
+            <h3 data-ru="Книги" data-kk="Кітаптар">Книги</h3>
+            <p data-ru="Учебники, журналы" data-kk="Оқулықтар, журналдар">Учебники, журналы</p>
+          </div>
+          <div class="showcase-card">
+            <div class="sc-icon red"><svg><use href="#ic-award"/></svg></div>
+            <h3 data-ru="Дипломы" data-kk="Дипломдар">Дипломы</h3>
+            <p data-ru="Корочки, сертификаты" data-kk="Қабықтар, сертификаттар">Корочки, сертификаты</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="stag" data-ru="Наши услуги" data-kk="Біздің қызметтер">Наши услуги</div>
+    <h2 class="stitle" data-ru="Полный спектр полиграфии" data-kk="Толық полиграфия спектрі">Полный спектр полиграфии</h2>
+    <p class="sdesc" data-ru="Печать любой сложности, любой дизайн, любой цвет. От визиток до книг - всё под одной крышей." data-kk="Кез келген күрделіліктегі баспа, кез келген дизайн. Визиткалардан кітаптарға дейін.">Печать любой сложности, любой дизайн, любой цвет. От визиток до книг - всё под одной крышей.</p>
+    <div class="srv-grid">
+      <div class="srv-card reveal"><div class="srv-icon i-cyan"><svg><use href="#ic-bag"/></svg></div><h3 data-ru="Бумажные пакеты" data-kk="Қағаз пакеттер">Бумажные пакеты</h3><p data-ru="Размеры S, M, L. Бумага 250гр, матовая или глянцевая ламинация, усиленное дно. Любой дизайн." data-kk="S, M, L өлшемдері. 250гр қағаз, ламинация, күшейтілген түбі. Кез келген дизайн.">Размеры S, M, L. Бумага 250гр, матовая или глянцевая ламинация, усиленное дно. Любой дизайн.</p></div>
+      <div class="srv-card reveal"><div class="srv-icon i-red"><svg><use href="#ic-file"/></svg></div><h3 data-ru="Буклеты и флаера" data-kk="Буклеттер мен флаерлер">Буклеты и флаера</h3><p data-ru="Рекламные материалы любого формата. Яркая печать, качественная бумага, быстрые сроки." data-kk="Кез келген форматтағы жарнамалық материалдар. Жарқын баспа, сапалы қағаз.">Рекламные материалы любого формата. Яркая печать, качественная бумага, быстрые сроки.</p></div>
+      <div class="srv-card reveal"><div class="srv-icon i-blue"><svg><use href="#ic-book"/></svg></div><h3 data-ru="Книги и журналы" data-kk="Кітаптар мен журналдар">Книги и журналы</h3><p data-ru="Учебники, методички, каталоги, корпоративные журналы. Любой переплёт и формат." data-kk="Оқулықтар, әдістемелер, каталогтар, корпоративтік журналдар. Кез келген формат.">Учебники, методички, каталоги, корпоративные журналы. Любой переплёт и формат.</p></div>
+      <div class="srv-card reveal"><div class="srv-icon i-yellow"><svg><use href="#ic-folder"/></svg></div><h3 data-ru="Папки и обложки" data-kk="Папкалар мен мұқабалар">Папки и обложки</h3><p data-ru="Фирменные папки, дипломные корочки, обложки с тиснением и логотипом." data-kk="Фирмалық папкалар, диплом қабықтары, баспа мен логотиппен мұқабалар.">Фирменные папки, дипломные корочки, обложки с тиснением и логотипом.</p></div>
+      <div class="srv-card reveal"><div class="srv-icon i-mag"><svg><use href="#ic-award"/></svg></div><h3 data-ru="Дипломы и сертификаты" data-kk="Дипломдар мен сертификаттар">Дипломы и сертификаты</h3><p data-ru="Корочки дипломов университетов, школ, сертификаты для мероприятий. Золотое тиснение." data-kk="Университеттер мен мектептердің диплом қабықтары. Алтын баспа.">Корочки дипломов университетов, школ, сертификаты для мероприятий. Золотое тиснение.</p></div>
+      <div class="srv-card reveal"><div class="srv-icon i-cyan"><svg><use href="#ic-pen"/></svg></div><h3 data-ru="Дизайн и верстка" data-kk="Дизайн және беттеу">Дизайн и верстка</h3><p data-ru="Разработка макетов с нуля. Подготовка файлов к печати. Помощь с дизайном." data-kk="Макеттерді нөлден жасау. Файлдарды баспаға дайындау. Дизайнға көмек.">Разработка макетов с нуля. Подготовка файлов к печати. Помощь с дизайном.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BAGS -->
+<section class="bags" id="bags">
+  <div class="container">
+    <div class="stag" data-ru="Бумажные пакеты" data-kk="Қағаз пакеттер">Бумажные пакеты</div>
+    <h2 class="stitle" data-ru="Цены на пакеты" data-kk="Пакеттер бағасы">Цены на пакеты</h2>
+    <div class="bags-note">
+      <div class="bags-note-icon"><svg><use href="#ic-info"/></svg></div>
+      <p data-ru="Бумага плотная 250гр, матовая либо глянцевая ламинация, усиленное дно, печать любой сложности, любой дизайн, любой цвет." data-kk="Тығыз 250гр қағаз, матовая немесе жылтыр ламинация, күшейтілген түбі, кез келген күрделіліктегі баспа.">Бумага плотная 250гр, матовая либо глянцевая ламинация, усиленное дно, печать любой сложности, любой дизайн, любой цвет.</p>
+    </div>
+    <div class="bags-grid">
+      <div class="bag reveal">
+        <div class="bag-top"><div class="bag-letter">S</div><div class="bag-sub" data-ru="Маленький" data-kk="Кішкентай">Маленький</div></div>
+        <div class="bag-dims"><div class="dim">17,5(В)x15(Ш)x7(Г) см</div><div class="dim">17(В)x21(Ш)x8(Г) см</div><div class="dim">15(В)x18(Ш)x8(Г) см</div></div>
+        <div class="bag-prices"><div class="bag-prices-label" data-ru="Цена за 1 шт." data-kk="1 дана бағасы">Цена за 1 шт.</div>
+          <div class="pr"><span class="pr-qty">200 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">542 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">300 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">440 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">500 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">338 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">1 000 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">260 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">2 000 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">178 <small>тг</small></span></div>
+        </div>
+      </div>
+      <div class="bag reveal">
+        <div class="bag-top"><div class="bag-letter">M</div><div class="bag-sub" data-ru="Средний" data-kk="Орташа">Средний</div></div>
+        <div class="bag-dims"><div class="dim">20(В)x25(Ш)x12(Г) см</div><div class="dim">25(В)x20(Ш)x9(Г) см</div><div class="dim">25(В)x35(Ш)x11(Г) см</div></div>
+        <div class="bag-prices"><div class="bag-prices-label" data-ru="Цена за 1 шт." data-kk="1 дана бағасы">Цена за 1 шт.</div>
+          <div class="pr"><span class="pr-qty">100 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">900 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">200 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">535 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">300 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">455 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">500 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">380 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">1 000 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">315 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">2 000 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">285 <small>тг</small></span></div>
+        </div>
+      </div>
+      <div class="bag reveal">
+        <div class="bag-top"><div class="bag-letter">L</div><div class="bag-sub" data-ru="Большой" data-kk="Үлкен">Большой</div></div>
+        <div class="bag-dims"><div class="dim">37(В)x50(Ш)x16(Г) см</div><div class="dim">35(В)x45(Ш)x15(Г) см</div><div class="dim">50(В)x35(Ш)x12(Г) см</div></div>
+        <div class="bag-prices"><div class="bag-prices-label" data-ru="Цена за 1 шт." data-kk="1 дана бағасы">Цена за 1 шт.</div>
+          <div class="pr"><span class="pr-qty">100 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">1 100 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">200 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">840 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">300 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">778 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">500 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">575 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">1 000 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">480 <small>тг</small></span></div>
+          <div class="pr"><span class="pr-qty">2 000 <small data-ru="шт" data-kk="дана">шт</small></span><span class="pr-val">465 <small>тг</small></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="stag" data-ru="Наша продукция" data-kk="Біздің өнімдер">Наша продукция</div>
+    <h2 class="stitle" data-ru="Что мы печатаем" data-kk="Біз не басамыз">Что мы печатаем</h2>
+    <p class="sdesc" data-ru="Типография полного цикла - от разработки дизайна до готовой продукции." data-kk="Толық циклді баспахана - дизайн жасаудан дайын өнімге дейін.">Типография полного цикла - от разработки дизайна до готовой продукции.</p>
+    <div class="pf-grid">
+      <div class="pf-card reveal"><div class="pf-icon i-mag"><svg><use href="#ic-award"/></svg></div><h3 data-ru="Дипломы университетов" data-kk="Университет дипломдары">Дипломы университетов</h3><p data-ru="Корочки для КазНУ, НИШ, Болашак" data-kk="ҚазҰУ, НЗМ, Болашақ үшін қабықтар">Корочки для КазНУ, НИШ, Болашак</p></div>
+      <div class="pf-card reveal"><div class="pf-icon i-blue"><svg><use href="#ic-book"/></svg></div><h3 data-ru="Учебники" data-kk="Оқулықтар">Учебники</h3><p data-ru="Школьные и подготовительные материалы" data-kk="Мектеп және дайындық материалдары">Школьные и подготовительные материалы</p></div>
+      <div class="pf-card reveal"><div class="pf-icon i-cyan"><svg><use href="#ic-grid"/></svg></div><h3 data-ru="Сборники тестов" data-kk="Тест жинақтары">Сборники тестов</h3><p data-ru="БИЛ, ЕНТ, олимпиадные сборники" data-kk="БІЛ, ҰБТ, олимпиада жинақтары">БИЛ, ЕНТ, олимпиадные сборники</p></div>
+      <div class="pf-card reveal"><div class="pf-icon i-yellow"><svg><use href="#ic-bag"/></svg></div><h3 data-ru="Брендированные пакеты" data-kk="Брендтелген пакеттер">Брендированные пакеты</h3><p data-ru="С вашим логотипом и дизайном" data-kk="Сіздің логотип пен дизайныңызбен">С вашим логотипом и дизайном</p></div>
+      <div class="pf-card reveal"><div class="pf-icon i-red"><svg><use href="#ic-menu"/></svg></div><h3 data-ru="Меню и каталоги" data-kk="Мәзір мен каталогтар">Меню и каталоги</h3><p data-ru="Для ресторанов и магазинов" data-kk="Мейрамханалар мен дүкендер үшін">Для ресторанов и магазинов</p></div>
+      <div class="pf-card reveal"><div class="pf-icon i-blue"><svg><use href="#ic-star"/></svg></div><h3 data-ru="Религиозные издания" data-kk="Діни басылымдар">Религиозные издания</h3><p data-ru="Рамадан күнделігі и другие" data-kk="Рамазан күнделігі және басқа">Рамадан күнделігі и другие</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="advantages" id="adv">
+  <div class="container">
+    <div class="stag" data-ru="Почему мы" data-kk="Неге біз">Почему мы</div>
+    <h2 class="stitle" data-ru="Наши преимущества" data-kk="Біздің артықшылықтарымыз">Наши преимущества</h2>
+    <p class="sdesc" data-ru="Качество, сроки и индивидуальный подход к каждому заказу." data-kk="Сапа, мерзімдер және әр тапсырысқа жеке көзқарас.">Качество, сроки и индивидуальный подход к каждому заказу.</p>
+    <div class="adv-grid">
+      <div class="adv reveal"><div class="adv-n">01</div><h3 data-ru="Собственное производство" data-kk="Меншік өндіріс">Собственное производство</h3><p data-ru="Всё делаем у себя - без посредников и переплат" data-kk="Барлығын өзіміз жасаймыз - делдалсыз">Всё делаем у себя - без посредников и переплат</p></div>
+      <div class="adv reveal"><div class="adv-n">02</div><h3 data-ru="Быстрые сроки" data-kk="Жылдам мерзімдер">Быстрые сроки</h3><p data-ru="Срочные заказы за 24 часа, стандартные от 3 дней" data-kk="Шұғыл тапсырыстар 24 сағатта, стандартты 3 күннен">Срочные заказы за 24 часа, стандартные от 3 дней</p></div>
+      <div class="adv reveal"><div class="adv-n">03</div><h3 data-ru="Любой тираж" data-kk="Кез келген тираж">Любой тираж</h3><p data-ru="От 100 до 10 000+ штук. Больше тираж - ниже цена" data-kk="100-ден 10 000+ данаға дейін. Тираж көп - баға төмен">От 100 до 10 000+ штук. Больше тираж - ниже цена</p></div>
+      <div class="adv reveal"><div class="adv-n">04</div><h3 data-ru="Помощь с дизайном" data-kk="Дизайнға көмек">Помощь с дизайном</h3><p data-ru="Разработаем макет или адаптируем ваш файл" data-kk="Макет жасаймыз немесе файлыңызды бейімдейміз">Разработаем макет или адаптируем ваш файл</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="container">
+    <div class="cta-box">
+      <div class="stag" data-ru="Связаться с нами" data-kk="Бізбен байланысу">Связаться с нами</div>
+      <h2 data-ru="Готовы обсудить ваш заказ?" data-kk="Тапсырысыңызды талқылауға дайынсыз ба?">Готовы обсудить ваш заказ?</h2>
+      <p data-ru="Свяжитесь с нами для расчёта стоимости. Консультация бесплатно!" data-kk="Құнын есептеу үшін бізге хабарласыңыз. Кеңес тегін!">Свяжитесь с нами для расчёта стоимости. Консультация бесплатно!</p>
+      <a href="https://wa.me/77001234567" class="btn btn-white" data-ru="Написать в WhatsApp" data-kk="WhatsApp-қа жазу" target="_blank">Написать в WhatsApp <svg><use href="#ic-arrow"/></svg></a>
+      <div class="cta-contacts">
+        <div class="cc"><svg><use href="#ic-phone"/></svg> +7 (700) 123-45-67</div>
+        <div class="cc"><svg><use href="#ic-pin"/></svg> <span data-ru="г. Астана" data-kk="Астана қ.">г. Астана</span></div>
+        <div class="cc"><svg><use href="#ic-mail"/></svg> kaprint@mail.ru</div>
+        <div class="cc"><svg><use href="#ic-camera"/></svg> @ka.print</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="cmyk-bar"><span class="cmyk-c"></span><span class="cmyk-m"></span><span class="cmyk-y"></span><span class="cmyk-k"></span></div>
+    <div class="ft-name">KA Print</div>
+    <div class="ft-copy" data-ru="&copy; 2025 KA Print. Типография в Астане." data-kk="&copy; 2025 KA Print. Астанадағы баспахана.">&copy; 2025 KA Print. Типография в Астане.</div>
+  </div>
+</footer>
+
+<script>
+let lang = 'ru';
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b =>
+    b.classList.toggle('active', (l==='ru'&&b.textContent==='RU')||(l==='kk'&&b.textContent==='ҚАЗ'))
+  );
+  document.querySelectorAll('[data-'+l+']').forEach(e => e.innerHTML = e.getAttribute('data-'+l));
+  document.documentElement.lang = l==='kk'?'kk':'ru';
+}
+function toggleMenu() { document.getElementById('mainNav').classList.toggle('open'); }
+document.querySelectorAll('#mainNav a').forEach(a =>
+  a.addEventListener('click', () => document.getElementById('mainNav').classList.remove('open'))
+);
+const obs = new IntersectionObserver(es => {
+  es.forEach((e,i) => { if(e.isIntersecting) { e.target.style.transitionDelay = (i*0.06)+'s'; e.target.classList.add('vis'); } });
+}, {threshold:.1});
+document.querySelectorAll('.reveal').forEach(e => obs.observe(e));
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); const t=document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
+});
+</script>
+</body>
+</html>
